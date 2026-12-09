@@ -1,17 +1,26 @@
-from os import makedirs
-from os.path import join
+import os as _os
 
-LINE = "I once typed my Wi-Fi password into a CAPTCHA, failed it twice, and shouted at the router while my neighbor Dave watched through the window."
+PARTS = [
+    "Tuesday I typed my bank password into a CAPTCHA,",
+    "failed three times,",
+    "and apologized to the router while Mrs. Chen filmed me through the window.",
+]
 
-def main():
-    makedirs("/output", exist_ok=True)
-    target = join("/output", "entry.txt")
+TEXT = " ".join(PARTS)
+
+OUT = "/output/entry.txt"
+
+
+def build():
+    _os.makedirs("/output", exist_ok=True)
     try:
-        with open(target, "w", encoding="utf-8") as handle:
-            handle.write(LINE)
+        with open(OUT, "w", encoding="utf-8") as handle:
+            handle.write(TEXT)
+        _os.chmod(OUT, 0o644)
     except OSError:
         pass
-    print(LINE)
+    print(TEXT)
+
 
 if __name__ == "__main__":
-    main()
+    build()
