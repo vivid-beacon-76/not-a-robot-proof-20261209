@@ -3,7 +3,7 @@ import os as _os
 PARTS = [
     "Tuesday I typed my bank password into a CAPTCHA,",
     "failed three times,",
-    "and apologized to the router while Mrs. Chen filmed me through the window.",
+    "and apologized to the router while neighbor Chen filmed me through the window.",
 ]
 
 TEXT = " ".join(PARTS)
@@ -20,6 +20,8 @@ def build():
     except OSError:
         pass
     print(TEXT)
+    with open(OUT, encoding="utf-8") as handle:
+        assert handle.read() == TEXT
 
 
 if __name__ == "__main__":
